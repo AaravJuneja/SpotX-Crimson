@@ -1,0 +1,12 @@
+[Unit]
+Description=Follow Spotify release colors across the Plasma desktop
+PartOf=graphical-session.target
+After=plasma-plasmashell.service
+
+[Service]
+ExecStart=/usr/bin/python3 %h/.local/share/crimson-desktop/colors.py watch
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target

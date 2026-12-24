@@ -1,0 +1,15 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "juneja" }],
+        "Category": "Multimedia",
+        "Description": "Spotify controls, synced lyrics and pinned records in SpotX Crimson colors",
+        "Icon": "multimedia-player",
+        "Id": "org.ember.nowplaying",
+        "License": "GPL-2.0-or-later",
+        "Name": "Crimson Now Playing",
+        "Website": "https://github.com/AaravJuneja/SpotX-Crimson",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

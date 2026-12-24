@@ -1,0 +1,15 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "juneja" }],
+        "Category": "System Information",
+        "Description": "CPU, memory, temperature and free disk space in Plasma’s accent color",
+        "Icon": "utilities-system-monitor",
+        "Id": "org.ember.stats",
+        "License": "GPL-2.0-or-later",
+        "Name": "Ember Stats",
+        "Website": "https://github.com/AaravJuneja/SpotX-Crimson",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
