@@ -33,6 +33,7 @@ runtime_state_init() {
   clientLockTargets=()
 }
 runtime_state_init
+crimsonTheme='true'
 
 show_help() {
   echo -e \
@@ -49,6 +50,7 @@ show_help() {
 --installmac           : install latest supported client version [macOS]
 -l, --lyricsbg         : set lyrics background color to black
 --nocolor              : remove colors from SpotX-Bash output
+--no-theme             : keep Spotify's original colors (default theme: Crimson)
 --noninteractive       : skip prompts (authorize required sudo access in advance)
 -o, --oldui            : use old home screen UI
 -p, --premium          : paid premium-tier subscriber
@@ -120,6 +122,7 @@ while getopts ':BcdefF:hilopP:SvV-:' flag; do
         logo) logoVar='true' ;;
         lyricsbg) lyricsBg='true' ;;
         nocolor) unset clr green red yellow ;;
+        no-theme) crimsonTheme='' ;;
         noninteractive) nonInteractive='true' ;;
         noexp) excludeExp='true' ;;
         oldui) oldUi='true' ;;
@@ -185,6 +188,7 @@ ver_check() {
 }
 [[ "${verPrint}" ]] && { echo -e "SpotX-Bash version ${sxbVer}\n"; ver_check; exit 0; }
 
+[[ "${crimsonTheme}" && "${clr}" ]] && printf '\033[38;2;255;53;77m'
 echo
 echo "████╗███╗  ███╗ █████╗█╗  █╗  ███╗  ██╗ ████╗█╗ █╗"
 echo "█╔══╝█╔═█╗█╔══█╗╚═█╔═╝╚█╗█╔╝  █╔═█╗█╔═█╗█╔══╝█║ █║"
@@ -192,8 +196,17 @@ echo "████╗███╔╝█║  █║  █║   ╚█╔╝██�
 echo "╚══█║█╔═╝ █║  █║  █║   █╔█╗╚═╝█╔═█╗█╔═█║╚══█║█╔═█║"
 echo "████║█║   ╚███╔╝  █║  █╔╝ █╗  ███╔╝█║ █║████║█║ █║"
 echo "╚═══╝╚╝    ╚══╝   ╚╝  ╚╝  ╚╝  ╚══╝ ╚╝ ╚╝╚═══╝╚╝ ╚╝"
+[[ "${crimsonTheme}" ]] && printf '                 C R I M S O N%b\n' "${clr}"
 echo 
 [[ "${logoVar}" ]] && exit 0
+
+if [[ ! -f "${BASH_SOURCE[0]}" ]] || ! crimsonDir=$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P) ||
+   [[ ! -f "${crimsonDir}/crimson.sh" ]]; then
+  printf 'Error: Run bash spotx.sh from a complete Crimson checkout.\n' >&2
+  exit 1
+fi
+# shellcheck source=crimson.sh
+source "${crimsonDir}/crimson.sh" || exit 1
 
 command -v unzip >/dev/null || { echo -e "\n${red}Error:${clr} unzip command not found.\nInstall unzip on your system then try again.\n" >&2; exit 1; }
 command -v zip >/dev/null || { echo -e "\n${red}Error:${clr} zip command not found.\nInstall zip on your system then try again.\n" >&2; exit 1; }
@@ -1391,6 +1404,7 @@ run_uninstall_check() {
       macos_codesign
       macos_recovery_finish || exit 1
     }
+    sync_flatpak_icon || printf 'Warning: Could not restore the Flatpak launcher icon.\n' >&2
     printf "\xE2\x9C\x94\x20\x46\x69\x6E\x69\x73\x68\x65\x64\x20\x75\x6E\x69\x6E\x73\x74\x61\x6C\x6C\n\n"
     exit 0
   }
@@ -1458,7 +1472,7 @@ run_interactive_check() {
       read_yn "Enable developer mode? " && devMode='true'
     [[ -z "${hideNonMusic}" ]] && (($(ver "${promptVer}") >= $(ver "1.1.70.610"))) &&
       read_yn "Hide non-music categories on home screen? " && hideNonMusic='true'
-    [[ -z "${lyricsBg}" ]] && (($(ver "${promptVer}") >= $(ver "1.2.0.1165"))) &&
+    [[ -z "${lyricsBg}" && -z "${crimsonTheme}" ]] && (($(ver "${promptVer}") >= $(ver "1.2.0.1165"))) &&
       read_yn "Set lyrics background color to black? " && lyricsBg='true'
     echo
   }
@@ -2111,6 +2125,7 @@ run_finish() {
     macos_codesign
     macos_recovery_finish || exit 1
   }
+  sync_flatpak_icon || printf 'Warning: Could not update the Flatpak launcher icon.\n' >&2
   run_cache_check
   return 0
 }
@@ -2495,7 +2510,9 @@ run_uninstall_check
 run_interactive_check
 run_install_check
 run_core_start
+crimson_check_stylesheet
 run_patches
+[[ "${crimsonTheme}" ]] && apply_crimson_theme
 run_finish
 
 printf "\xE2\x9C\x94\x20\x46\x69\x6E\x69\x73\x68\x65\x64\n\n"

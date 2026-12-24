@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <title>SpotX Crimson</title>
+  <defs>
+    <linearGradient id="vinyl" x1="0.25" y1="0" x2="0.7" y2="1">
+      <stop stop-color="#ff5364"/>
+      <stop offset=".46" stop-color="#fb163c"/>
+      <stop offset="1" stop-color="#ac001d"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="61" fill="url(#vinyl)"/>
+  <g fill="#0b0306">
+    <path d="M22 98Q23 75 45 44Q58 26 65 25Q53 41 43 61Q31 83 27 99L23 102Z"/>
+    <path d="M20 36Q24 33 29 40L48 67Q57 80 56 92Q46 76 28 56Q16 43 20 36Z"/>
+    <path d="M75 35C73 29 64 28 67 21Q70 16 76 22Q85 14 88 21Q90 26 82 30Z"/>
+    <g transform="rotate(-12 85 69)">
+      <ellipse cx="85" cy="69" rx="27" ry="30"/>
+      <g fill="none" stroke="#ff334c" stroke-linecap="round">
+        <path d="M68 58Q85 53 103 64" stroke-width="5.6"/>
+        <path d="M69 68Q85 64 100 74" stroke-width="4.8"/>
+        <path d="M71 78Q84 75 96 83" stroke-width="4"/>
+      </g>
+    </g>
+  </g>
+</svg>

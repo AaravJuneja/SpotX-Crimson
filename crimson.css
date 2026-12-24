@@ -1,0 +1,308 @@
+/* SpotX Crimson */
+@property --crimson { syntax: "<color>"; inherits: true; initial-value: #ff354d; }
+@property --crimson-header { syntax: "<color>"; inherits: true; initial-value: #650819; }
+@property --crimson-glow { syntax: "<number>"; inherits: true; initial-value: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-spotx-album] {
+    transition: --crimson 560ms cubic-bezier(.3,0,.15,1),
+                --crimson-header 720ms cubic-bezier(.3,0,.15,1), --crimson-glow 640ms ease;
+  }
+}
+:root {
+  --crimson: #ff354d;
+  --crimson-light: color-mix(in srgb, var(--crimson), white 19%);
+  --crimson-press: color-mix(in srgb, var(--crimson), black 10%);
+  --crimson-header: #650819;
+  --crimson-selected: color-mix(in srgb, var(--crimson-header), black 32%);
+  --crimson-hover: color-mix(in srgb, var(--crimson) 11%, transparent);
+  --crimson-pale: color-mix(in srgb, var(--crimson), white 40%);
+  background-color: #000;
+}
+.encore-dark-theme, .encore-dark-theme :is(.encore-base-set, .encore-app-frame-set, .encore-muted-accent-set) {
+  --text-bright-accent: var(--crimson-light);
+  --essential-bright-accent: var(--crimson);
+  --text-subdued: #bfb5b7;
+}
+
+/* Spotify derives the header and its continuation from artwork at runtime. */
+main > div:has(> [data-testid="home-page"]) > div:first-child[style*="background-color"] {
+  background: linear-gradient(165deg, var(--crimson-header), transparent 75%),
+              linear-gradient(var(--crimson-selected), var(--background-base)) !important;
+}
+main div[style*="--optimized-entity-header-height"] > div:first-child[style*="background-color"],
+main [style*="--background-base-min-contrast"] {
+  background: linear-gradient(transparent 30%, color-mix(in srgb, var(--crimson-header), black 50%)),
+              linear-gradient(115deg, color-mix(in srgb, var(--crimson-header), var(--crimson) 30%),
+                var(--crimson-header) 42%, color-mix(in srgb, var(--crimson-header), black 67%)) !important;
+}
+[data-testid="topbar"] > [style*="--background-base"],
+main [style*="--background-base-70"] {
+  --background-base: var(--crimson-header) !important;
+  --background-base-70: color-mix(in srgb, var(--crimson-header) 60%, transparent) !important;
+}
+main :is([data-testid="playlist-page"], [data-testid="album-page"]) > div[style*="background-color"]:empty {
+  background-color: var(--crimson-header) !important;
+}
+
+[data-testid="control-button-playpause"] > span,
+[data-encore-id="chip"]:is([aria-checked="true"], [aria-selected="true"]) > span {
+  --background-base: var(--crimson);
+  --background-highlight: var(--crimson-light);
+  --background-press: var(--crimson-press);
+}
+.Root:has([data-testid="home-page"]) [data-testid="home-button"] {
+  color: var(--crimson-light);
+  background-color: var(--crimson-selected);
+}
+.Root [data-testid="search-input"]:focus {
+  box-shadow: inset 0 0 0 2px var(--crimson-light);
+}
+.Root [data-testid="progress-bar"] {
+  --fg-color: var(--crimson);
+  --is-active-fg-color: var(--crimson-light);
+  --bg-color: #ffffff38;
+  --mg-color: var(--crimson-pale);
+}
+[data-testid="progress-bar"] [data-testid="progress-bar-handle"] {
+  background-color: #fff;
+}
+.Root [data-testid="tracklist-row"]:is(:hover, :focus-within),
+.YourLibraryX [role="row"][aria-selected="false"]:hover {
+  background-color: var(--crimson-hover);
+}
+.Root [aria-selected="true"] > [data-testid="tracklist-row"],
+.YourLibraryX [role="row"][aria-selected="true"] {
+  background-color: var(--crimson-selected);
+  box-shadow: inset 3px 0 var(--crimson);
+}
+img:is([src$="equaliser-green.svg"], [src$="equaliser-animated-green.gif"], [src$="device-picker-equaliser-animation.webp"]) {
+  filter: var(--crimson-eq, hue-rotate(215deg));
+}
+@media (min-width: 900px) {
+  /* Reserve space even when Spotify collapses Search during a resize. */
+  [data-testid="global-nav-bar"] > div:has([data-testid="top-bar-back-button"])::after {
+    content: "";
+    flex: 0 0 32px;
+    margin-inline: 8px;
+    width: 32px;
+    height: 32px;
+    mask: var(--crimson-logo) center / contain no-repeat luminance;
+    background: linear-gradient(155deg, var(--crimson-light), var(--crimson) 54%, var(--crimson-header));
+    pointer-events: none;
+  }
+}
+
+/* These two library covers are images, not Encore components. */
+img[src*="/your-episodes/"] {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='black' fill-opacity='.64' fill-rule='evenodd' d='M0 0H64V64H0Z M19 49V18Q19 15 22 15H42Q45 15 45 18V49L32 40Z'/%3E%3C/svg%3E");
+  background: var(--crimson);
+}
+img[src*="/liked-songs/"] {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='white' d='M32 47C29 44 15 35 15 26C15 17 26 13 32 22C38 13 49 17 49 26C49 35 35 44 32 47Z'/%3E%3C/svg%3E");
+  background: linear-gradient(135deg, var(--crimson-header), var(--crimson));
+}
+svg [fill="#1ed760" i] { fill: var(--crimson); }
+svg [stroke="#1ed760" i] { stroke: var(--crimson); }
+svg stop[stop-color="#1ed760" i] { stop-color: var(--crimson); }
+svg stop[stop-color="#5de06c" i] { stop-color: var(--crimson-light); }
+
+/* After Hours: match the artist credit, including featured appearances. */
+.Root [data-testid="context-item-info-artist"]:is([href="/artist/1Xyo4u8uXC1ZmMpatF05PJ"], [href="/artist/7kMlhdJrOP9Q1yQngmELcP"]) {
+  color: var(--crimson-pale);
+}
+[data-testid="context-item-info-artist"]:is([href="/artist/1Xyo4u8uXC1ZmMpatF05PJ"], [href="/artist/7kMlhdJrOP9Q1yQngmELcP"])::after {
+  content: "";
+  display: inline-block;
+  width: 1.55em;
+  height: 1.15em;
+  margin-inline-start: .45em;
+  vertical-align: -.14em;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 32'%3E%3Cpath fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' d='M3 8L17 25M4 30Q8 14 19 3M34 8C26 6 15 30 25 29S42 8 34 8Z'/%3E%3Cpath d='M23 11C22 8 17 6 20 3Q22 1 24 4Q28 0 29 3Q30 5 23 11Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+:root[data-spotx-xo] { --crimson-glow: 1; }
+.Root div:has(> [data-testid="now-playing-bar"]) {
+  --glow: color-mix(in srgb, var(--crimson-header) calc(var(--crimson-glow) * 100%), transparent);
+  background-image: radial-gradient(ellipse 48% 180% at 12% 135%, var(--glow), transparent 76%),
+                    radial-gradient(ellipse 34% 110% at 50% 110%, var(--glow), transparent);
+}
+
+/* The tuning scale on 103.5 Dawn FM, including Alternate World editions. */
+[data-spotx-album="Dawn FM"] [data-testid="playback-progressbar"]::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 6px;
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg, var(--crimson-pale) 0 1px, transparent 1px 10%),
+              repeating-linear-gradient(90deg, var(--crimson) 0 1px, transparent 1px 2%) top / 100% 3px no-repeat;
+}
+
+/* Both the lyrics page and the Now Playing panel set these inline. */
+.encore-dark-theme [style*="--lyrics-color-background"] {
+  --lyrics-color-background: #000 !important;
+  --lyrics-color-active: var(--crimson-light) !important;
+  --lyrics-color-inactive: #ccc1c3 !important;
+  --lyrics-color-passed: #998b8f !important;
+  --lyrics-color-messaging: #fff !important;
+}
+
+/* Fullscreen lyrics share Spotify's existing scroll viewport and controls. */
+[data-spotx-cinema] { pointer-events: none; }
+[data-spotx-cinema] body { pointer-events: auto; }
+[data-spotx-cinema] #global-nav-bar { visibility: hidden; }
+[data-spotx-cinema] .Root > :has(> #main-view) > :not(#main-view, #global-nav-bar, :has(> [data-testid="now-playing-bar"])) {
+  display: none !important;
+}
+[data-spotx-cinema] #main-view {
+  display: block !important;
+  position: fixed !important;
+  transform: none !important;
+  grid-area: auto !important;
+  width: 100vw;
+  height: 100vh;
+  transition: none !important;
+  inset: 0;
+  z-index: 100;
+  border-radius: 0;
+  background: #000;
+  isolation: isolate;
+}
+[data-spotx-cinema][data-spotx-art] #main-view::before,
+[data-spotx-cinema][data-spotx-art] #main-view::after {
+  content: "";
+  position: absolute;
+  inset: -8%;
+  z-index: -1;
+  pointer-events: none;
+}
+[data-spotx-cinema][data-spotx-art] #main-view::before {
+  /* Frame the square independently of the screen's aspect ratio. */
+  inset: 0;
+  margin: auto;
+  width: 100vmin;
+  height: 100vmin;
+  translate: min(28vw, (100vw - 100vmin) / 2.4) 0;
+  background: var(--crimson-art);
+  mask-image: radial-gradient(closest-side, black 44%, transparent);
+  filter: blur(3px) saturate(1.15);
+  opacity: .21;
+}
+[data-spotx-cinema][data-spotx-art] #main-view::after {
+  background: radial-gradient(ellipse at center, #0008 8%, transparent 48%, #000a 88%),
+              radial-gradient(ellipse at 12% 85%, color-mix(in srgb, var(--crimson-header) 55%, transparent), transparent 62%),
+              radial-gradient(ellipse at 88% 14%, color-mix(in srgb, var(--crimson-selected) 65%, transparent), transparent 65%);
+}
+[data-spotx-cinema] #main-view [style*="--lyrics-color-background"] {
+  --lyrics-color-background: transparent !important;
+  --lyrics-color-active: var(--crimson-pale) !important;
+  --lyrics-color-inactive: #eee9e6a6 !important;
+  --lyrics-color-passed: #eee9e669 !important;
+}
+/* Keep the opening line clear of the fade at scrollTop 0. The spacing
+   scrolls away with the lyrics, including on clients with native intro padding. */
+[data-spotx-cinema] #main-view [style*="--lyrics-color-background"] > div:has([data-testid="lyrics-line"]) {
+  margin-block-start: 0;
+  padding-block-start: 40vh;
+}
+/* The native Sync button lives beside the scroller. Keep it outside the fade. */
+[data-spotx-cinema] #main-view .main-view-container__scroll-node {
+  mask-image: linear-gradient(transparent, black 25%, black 72%, transparent);
+}
+[data-spotx-cinema] #main-view .after-scroll-node > div:has(> button[data-encore-id="buttonPrimary"]) {
+  position: fixed;
+  bottom: clamp(110px, 13vh, 160px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+[data-spotx-cinema] #main-view .after-scroll-node button[data-encore-id="buttonPrimary"] > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 99px;
+  border: 1px solid color-mix(in srgb, var(--crimson) 55%, transparent);
+  background: linear-gradient(160deg, var(--crimson-selected), #090809 90%);
+  color: white;
+  box-shadow: 0 6px 20px #0009, 0 0 24px var(--crimson-hover);
+}
+[data-spotx-cinema] #main-view .after-scroll-node button > span > span[aria-hidden="true"] {
+  position: static;
+  transform: none;
+}
+[data-spotx-cinema] #main-view .after-scroll-node button svg { color: var(--crimson); }
+[data-spotx-cinema] #main-view .after-scroll-node button[data-encore-id="buttonPrimary"]:is(:hover, :focus-visible) > span {
+  background: var(--crimson);
+  color: #090809;
+}
+[data-spotx-cinema] #main-view .after-scroll-node button:is(:hover, :focus-visible) svg { color: inherit; }
+[data-spotx-cinema] main [data-testid="lyrics-line"] {
+  text-align: center;
+  text-wrap: balance;
+  font-size: clamp(30px, min(4.1vw, 6.4vh), 76px);
+  line-height: 1.13;
+  letter-spacing: -.035em;
+}
+[data-spotx-cinema] #main-view [data-testid="topbar"],
+[data-spotx-cinema] #main-view .os-scrollbar { display: none; }
+[data-spotx-cinema] .Root div:has(> [data-testid="now-playing-bar"]) {
+  position: fixed;
+  inset: auto 0 0;
+  grid-area: auto;
+  width: 100vw;
+  margin: 0;
+  box-sizing: border-box;
+  transform: none !important;
+  z-index: 101;
+  padding-top: 24px;
+  background: linear-gradient(transparent, #000b 44%, #000e);
+}
+#spotx-exit {
+  position: fixed;
+  inset: 24px 28px auto auto;
+  z-index: 102;
+  border: 1px solid #ffffff30;
+  border-radius: 50%;
+  background: #0005;
+  width: 44px;
+  height: 44px;
+  color: white;
+  font: 28px/1 sans-serif;
+  cursor: pointer;
+}
+#spotx-exit:hover { color: var(--crimson-light); }
+[data-spotx-idle], [data-spotx-idle] #main-view * { cursor: none !important; }
+[data-spotx-idle] #spotx-exit:not(:focus-visible),
+[data-spotx-idle] .Root div:has(> [data-testid="now-playing-bar"]):not(:has(:focus-visible)) {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-spotx-cinema] #main-view .after-scroll-node button[data-encore-id="buttonPrimary"] {
+    animation: crimson-enter 240ms ease-out;
+  }
+  [data-spotx-cinema][data-spotx-art] #main-view::before {
+    animation: crimson-develop 900ms cubic-bezier(.2,.7,.2,1);
+    transition: background-image 720ms ease;
+  }
+  [data-spotx-cinema] .main-view-container {
+    animation: crimson-enter 460ms cubic-bezier(.2,.75,.25,1);
+  }
+  [data-spotx-cinema] main [data-testid="lyrics-line"] {
+    transition: color 300ms ease, opacity 340ms ease;
+    animation: var(--crimson-focus, none) 420ms cubic-bezier(.2,.7,.2,1) both;
+  }
+  #spotx-exit, [data-spotx-cinema] .Root div:has(> [data-testid="now-playing-bar"]) {
+    transition: opacity 270ms ease, translate 360ms cubic-bezier(.2,.7,.2,1);
+  }
+  [data-spotx-idle] #spotx-exit:not(:focus-visible) { translate: 0 -8px; }
+  [data-spotx-idle] .Root div:has(> [data-testid="now-playing-bar"]):not(:has(:focus-visible)) { translate: 0 12px; }
+}
+@keyframes crimson-develop { from { opacity: 0; transform: scale(1.06); } }
+@keyframes crimson-enter { from { opacity: 0; transform: translateY(12px) scale(.985); } }
+@keyframes crimson-focus {
+  from { transform: scale(1); }
+  to { transform: scale(1.035); text-shadow: 0 0 .7em color-mix(in srgb, var(--crimson) 26%, transparent); }
+}
